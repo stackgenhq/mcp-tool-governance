@@ -1,0 +1,16 @@
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "isError": true,
+    "content": [{"type": "text", "text": "human approval required"}],
+    "_meta": {
+      "io.github.stackgenhq/tool-governance": {
+        "version": 1,
+        "decision": "needs_approval",
+        "approval_id": "appr-77",
+        "reason": "human approval required"
+      }
+    }
+  }
+}

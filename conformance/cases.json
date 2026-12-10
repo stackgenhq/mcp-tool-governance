@@ -1,0 +1,17 @@
+{
+  "description": "Language-neutral conformance cases for a server implementing the tool governance extension. For each case, send the binding file as tools/call params._meta[<extension id>] and check the expectation. 'accept' means the call is governed with the binding; 'reject' means the server returns an MCP error result (isError true) and runs nothing, with the given reason.",
+  "bindings": [
+    {"file": "valid/binding-required-only.json", "expect": "accept", "rule": "required fields only are enough"},
+    {"file": "valid/binding-all-fields.json", "expect": "accept", "rule": "optional fields are read"},
+    {"file": "valid/binding-unknown-fields.json", "expect": "accept", "rule": "unknown fields are ignored"},
+    {"file": "valid/binding-monitor.json", "expect": "accept", "rule": "monitor bindings suppress approval requests"},
+    {"file": "invalid/binding-version-mismatch.json", "expect": "reject", "reason": "unsupported_version", "rule": "an unsupported version is refused, naming the supported versions"},
+    {"file": "invalid/binding-missing-turn.json", "expect": "reject", "reason": "invalid", "rule": "every required field must be present"},
+    {"file": "invalid/binding-blank-session.json", "expect": "reject", "reason": "invalid", "rule": "identity fields must not be blank"},
+    {"file": "invalid/binding-wrong-type.json", "expect": "reject", "reason": "malformed", "rule": "field types are enforced"},
+    {"file": "invalid/binding-monitor-with-approval.json", "expect": "reject", "reason": "invalid", "rule": "a monitor binding cannot replay an approval"},
+    {"file": "invalid/binding-missing-version.json", "expect": "reject", "reason": "invalid", "rule": "a binding must name its version"},
+    {"file": "invalid/binding-blank-approval.json", "expect": "reject", "reason": "invalid", "rule": "a present approved_id must not be blank"},
+    {"file": "invalid/binding-blank-monitor.json", "expect": "reject", "reason": "invalid", "rule": "a present monitor_id must not be blank"}
+  ]
+}

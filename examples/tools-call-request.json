@@ -1,0 +1,18 @@
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "grafana_query",
+    "arguments": {"query": "up"},
+    "_meta": {
+      "io.github.stackgenhq/tool-governance": {
+        "version": 1,
+        "session_id": "sess-0f3c",
+        "turn_id": "turn-12",
+        "batch_id": "attempt-1",
+        "tool_call_id": "call-a1"
+      }
+    }
+  }
+}

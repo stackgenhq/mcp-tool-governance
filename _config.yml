@@ -1,0 +1,3 @@
+title: MCP tool governance extension
+description: An open Model Context Protocol extension for governing tool calls.
+exclude: [scripts, CHANGELOG.md]

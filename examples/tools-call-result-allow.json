@@ -1,0 +1,10 @@
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "content": [{"type": "text", "text": "rows: 3"}],
+    "_meta": {
+      "io.github.stackgenhq/tool-governance": {"version": 1, "decision": "allow"}
+    }
+  }
+}

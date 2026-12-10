@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://stackgenhq.github.io/mcp-tool-governance/schema/tool-governance.v1.schema.json",
+  "title": "MCP tool governance extension, version 1",
+  "description": "Values carried in MCP _meta under the extension id io.github.stackgenhq/tool-governance (legacy alias com.stackgen.guild/tool-governance). A client puts a Binding on tools/call params._meta; a governing server puts a Decision on the tools/call result _meta; the server advertises Capability under capabilities.extensions. Unknown properties are allowed everywhere and MUST be ignored by receivers.",
+  "$defs": {
+    "Version": {
+      "type": "integer",
+      "const": 1,
+      "description": "Major version of this extension. Receivers refuse a value they do not support."
+    },
+    "NonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "Capability": {
+      "type": "object",
+      "description": "Settings a server advertises in capabilities.extensions[<extension id>].",
+      "required": ["versions"],
+      "properties": {
+        "versions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "integer", "minimum": 1},
+          "description": "Extension versions the server accepts in a Binding."
+        },
+        "metaKeys": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "description": "_meta keys the server reads, preferred first. Absent means the extension id only."
+        }
+      }
+    },
+    "Binding": {
+      "type": "object",
+      "description": "Trusted turn and call identity a client attaches to one tools/call.",
+      "required": ["version", "session_id", "turn_id", "batch_id", "tool_call_id"],
+      "properties": {
+        "version": {"$ref": "#/$defs/Version"},
+        "session_id": {"$ref": "#/$defs/NonEmptyString", "description": "Conversation the call belongs to."},
+        "turn_id": {"$ref": "#/$defs/NonEmptyString", "description": "Logical turn within the conversation."},
+        "batch_id": {"$ref": "#/$defs/NonEmptyString", "description": "Framework attempt that issued the call."},
+        "tool_call_id": {"$ref": "#/$defs/NonEmptyString", "description": "The agent's identifier for this tool call within the turn."},
+        "suppress_approval_request": {"type": "boolean", "description": "Refuse a human-gated call instead of creating an approval (unattended callers)."},
+        "monitor_id": {"$ref": "#/$defs/NonEmptyString", "description": "Monitor grant authorizing calls after the starting turn ended. Requires suppress_approval_request and forbids approved_id."},
+        "approved_id": {"$ref": "#/$defs/NonEmptyString", "description": "Approval identifier, on an approved replay only."}
+      },
+      "dependentSchemas": {
+        "monitor_id": {
+          "required": ["suppress_approval_request"],
+          "properties": {"suppress_approval_request": {"const": true}},
+          "not": {"required": ["approved_id"]}
+        }
+      }
+    },
+    "Decision": {
+      "description": "Governance outcome a server attaches to a tools/call result.",
+      "oneOf": [
+        {"$ref": "#/$defs/AllowDecision"},
+        {"$ref": "#/$defs/DenyDecision"},
+        {"$ref": "#/$defs/NeedsApprovalDecision"}
+      ]
+    },
+    "AllowDecision": {
+      "type": "object",
+      "description": "The server ran the call without a person, because automated policy judged it safe.",
+      "required": ["version", "decision"],
+      "properties": {
+        "version": {"$ref": "#/$defs/Version"},
+        "decision": {"const": "allow"}
+      }
+    },
+    "DenyDecision": {
+      "type": "object",
+      "description": "The server refused the call. The result has isError true.",
+      "required": ["version", "decision", "reason"],
+      "properties": {
+        "version": {"$ref": "#/$defs/Version"},
+        "decision": {"const": "deny"},
+        "reason": {"type": "string", "description": "Human-readable denial reason."}
+      }
+    },
+    "NeedsApprovalDecision": {
+      "type": "object",
+      "description": "The server did not run the call and is waiting for a human approval. The result has isError true. Replay the call with approved_id once approved.",
+      "required": ["version", "decision", "approval_id", "reason"],
+      "properties": {
+        "version": {"$ref": "#/$defs/Version"},
+        "decision": {"const": "needs_approval"},
+        "approval_id": {"$ref": "#/$defs/NonEmptyString", "description": "Identifier of the pending approval."},
+        "reason": {"type": "string", "description": "Human-readable explanation of the required approval."}
+      }
+    }
+  }
+}

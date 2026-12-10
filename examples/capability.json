@@ -1,0 +1,11 @@
+{
+  "capabilities": {
+    "tools": {},
+    "extensions": {
+      "io.github.stackgenhq/tool-governance": {
+        "versions": [1],
+        "metaKeys": ["io.github.stackgenhq/tool-governance", "com.stackgen.guild/tool-governance"]
+      }
+    }
+  }
+}

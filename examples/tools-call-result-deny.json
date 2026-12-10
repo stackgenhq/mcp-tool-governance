@@ -1,0 +1,15 @@
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "result": {
+    "isError": true,
+    "content": [{"type": "text", "text": "tool denied by policy: deleting dashboards is not allowed"}],
+    "_meta": {
+      "io.github.stackgenhq/tool-governance": {
+        "version": 1,
+        "decision": "deny",
+        "reason": "tool denied by policy: deleting dashboards is not allowed"
+      }
+    }
+  }
+}
